@@ -1,32 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0"
-    />
-    <meta
-      name="description"
-      content="Freelance academic editing and proofreading for books, articles, theses, and specialist writing."
-    />
-    <meta name="theme-color" content="#3F4A44" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="I’m Gareth Reeves, a freelance proofreader in Cambridge with a PhD in English literature. I check your writing with care for your meaning and voice." />
+    <meta name="theme-color" content="#3f4a44" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:site_name" content="Gareth Reeves Editorial" />
+    <meta property="og:title" content="Gareth Reeves | Academic proofreader in Cambridge" />
+    <meta property="og:description" content="Academic proofreading with care for your meaning and voice." />
+    <meta property="og:url" content="" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Gareth Reeves | Academic proofreader in Cambridge" />
+    <meta name="twitter:description" content="Academic proofreading with care for your meaning and voice." />
     <link rel="icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <title>Gareth Reeves Editorial</title>
+    <title>Gareth Reeves | Academic proofreader in Cambridge</title>
   </head>
   <body>
     <div id="root"></div>
-    <form name="contact" method="POST" data-netlify="true" hidden>
+    <form name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
       <input type="hidden" name="form-name" value="contact" />
+      <input name="bot-field" />
       <input name="name" />
       <input name="email" />
       <input name="wordCount" />
       <input name="deadline" />
       <textarea name="message"></textarea>
+      <textarea name="sample"></textarea>
     </form>
     <script type="module" src="/src/main.tsx"></script>
   </body>
-  </html>
+</html>

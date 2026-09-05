@@ -1,439 +1,77 @@
-import {
-  ArrowOutwardRounded,
-  SouthRounded,
-} from "@mui/icons-material";
-import {
-  Box,
-  Button,
-  Chip,
-  Container,
-  Grid,
-  Link,
-  Paper,
-  Stack,
-  Typography,
-} from "@mui/material";
-import type { PageKey } from "../App";
-import { CiepMembershipPanel } from "../components/CiepMembershipPanel";
-import { ContentPanel } from "../components/ContentPanel";
-import { ContactForm } from "../components/ContactForm";
+import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
+import { Box, Button, Container, Link, Stack, Typography } from "@mui/material";
+import { Link as RouterLink } from "react-router-dom";
 import { Section } from "../components/Section";
+import { ContentPanel } from "../components/ContentPanel";
 
-type PortfolioGroup = {
-  title: string;
-  items: string[];
-};
-
-const portfolioGroups: PortfolioGroup[] = [
-  {
-    title: "Books and Theses",
-    items: ["Monograph sample", "Doctoral thesis sample", "Edited book chapter"],
-  },
-  {
-    title: "Journal Articles and Reviews",
-    items: ["Peer-reviewed article", "Literature review", "Journal submission"],
-  },
-  {
-    title: "Other Work",
-    items: ["Finance report", "Policy paper", "Specialist feature article"],
-  },
-];
-
-const expertiseAreas = [
-  "English Literature",
-  "History",
-  "Finance",
-  "Regulation",
-  "Life sciences",
-  "Medicine",
-  "Neuroscience",
-];
-
-type HomePageProps = {
-  onNavigate: (page: PageKey) => void;
-  onRequestQuote: () => void;
-};
-
-export const HomePage = ({
-  onNavigate,
-  onRequestQuote,
-}: HomePageProps): JSX.Element => {
-  return (
-    <Box>
-      <Box
-        sx={(theme) => ({
-          borderBottom: "1px solid",
-          borderColor: "divider",
-          background:
-            theme.palette.mode === "light"
-              ? "linear-gradient(180deg, rgba(255,253,249,1) 0%, rgba(247,245,241,1) 72%)"
-              : "linear-gradient(180deg, rgba(29,35,32,1) 0%, rgba(21,25,23,1) 74%)",
-        })}
-      >
-        <Container maxWidth="lg">
-          <Grid
-            container
-            spacing={{ xs: 4, sm: 5, md: 7 }}
-            sx={{ py: { xs: 8, sm: 9, md: 15 }, alignItems: "center" }}
-          >
-            <Grid item xs={12} md={7}>
-              <Stack spacing={{ xs: 3.5, md: 4 }}>
-                <Typography
-                  variant="overline"
-                  sx={{ color: "text.secondary", letterSpacing: "0.12em" }}
-                >
-                  Freelance Academic Editing
-                </Typography>
-                <Typography variant="h1" color="text.primary">
-                  Academic editor/proofreader who turns draft work into polished
-                  and precise prose.
-                </Typography>
-                <Typography
-                  variant="body1"
-                  color="text.secondary"
-                  sx={{ maxWidth: 620 }}
-                >
-                  Careful editorial support for books, theses, journal articles,
-                  reports, and specialist writing. Every edit is attentive to
-                  tone, clarity, structure, and scholarly precision.
-                </Typography>
-                <Stack
-                  direction={{ xs: "column", sm: "row" }}
-                  spacing={{ xs: 0.75, sm: 1, md: 1.25 }}
-                  sx={{ alignItems: { xs: "center", sm: "center" } }}
-                >
-                  <Button
-                    variant="outlined"
-                    color="primary"
-                    endIcon={<SouthRounded />}
-                    onClick={onRequestQuote}
-                    fullWidth
-                    sx={{
-                      width: { xs: "100%", sm: "auto" },
-                      pr: { sm: 2.25 },
-                    }}
-                  >
-                    Request a Quote
-                  </Button>
-                  <Button
-                    variant="text"
-                    color="inherit"
-                    onClick={() => onNavigate("about")}
-                    endIcon={<ArrowOutwardRounded />}
-                    sx={{
-                      color: "text.secondary",
-                      justifyContent: { xs: "flex-start", sm: "center" },
-                      minWidth: "auto",
-                      px: { xs: 0, sm: 1 },
-                      mt: { xs: 0, sm: 0 },
-                      textAlign: "center",
-                    }}
-                  >
-                    Learn more
-                  </Button>
-                </Stack>
-              </Stack>
-            </Grid>
-
-            <Grid item xs={12} md={5}>
-              <Paper
-                elevation={0}
-                sx={(theme) => ({
-                  p: { xs: 2.25, sm: 2.75, md: 3.5 },
-                  border: "1px solid",
-                  borderColor: "divider",
-                  backgroundColor:
-                    theme.palette.mode === "light"
-                      ? "background.paper"
-                      : "rgba(34, 41, 38, 0.9)",
-                  borderRadius: { xs: 2.25, sm: 3, md: 3 },
-                  maxWidth: { xs: 420, md: 360 },
-                  mx: { xs: "auto", md: "auto" },
-                })}
-              >
-                <Stack spacing={{ xs: 2, md: 2.75 }}>
-                  <Typography variant="overline" sx={{ color: "text.secondary" }}>
-                    How the work is handled
-                  </Typography>
-                  <Typography
-                    variant="h3"
-                    color="text.primary"
-                    sx={{ maxWidth: { xs: "none", md: 250 } }}
-                  >
-                    Editorial support shaped around submission-ready writing
-                  </Typography>
-                  <Stack spacing={1.75}>
-                    <Typography variant="body2" color="text.secondary">
-                      Proofreading, copyediting, and developmental editing
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      Track Changes workflow with clear comments
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      Practical feedback, optional style sheet, and careful
-                      subject handling
-                    </Typography>
-                  </Stack>
-                </Stack>
-              </Paper>
-            </Grid>
-          </Grid>
-        </Container>
-      </Box>
-
-      <Section
-        id="services"
-        eyebrow="Services"
-        title="Editing at the level your draft requires."
-        description="Support ranges from a final polish to more substantial editorial work, always with an emphasis on accuracy, readability, and an appropriate academic register."
-      >
-        <Box
-          sx={{
-            display: "grid",
-            gridTemplateColumns: {
-              xs: "1fr",
-              sm: "repeat(2, minmax(0, 1fr))",
-              lg: "repeat(3, minmax(0, 1fr))",
-            },
-            gap: { xs: 2.5, sm: 2.75, lg: 3.25 },
-            maxWidth: 900,
-            mx: "auto",
-          }}
-        >
-          {[
-            {
-              title: "Proofreading",
-              text: "A final-stage review for grammar, punctuation, consistency, and surface-level corrections.",
-            },
-            {
-              title: "Copyediting",
-              text: "Sentence-level editing to improve clarity, flow, usage, and stylistic consistency while preserving your voice.",
-            },
-            {
-              title: "Developmental editing",
-              text: "Broader editorial input on structure, argument, coherence, and the presentation of complex material.",
-            },
-          ].map((service) => (
-            <ContentPanel
-              key={service.title}
-              sx={{
-                maxWidth: { lg: 286 },
-                width: "100%",
-                justifySelf: "center",
-              }}
-            >
-              <Stack spacing={1.5}>
-                <Typography variant="h3">{service.title}</Typography>
-                <Typography variant="body2" color="text.secondary">
-                  {service.text}
-                </Typography>
-              </Stack>
-            </ContentPanel>
-          ))}
-        </Box>
-      </Section>
-
-      <Section
-        id="expertise"
-        eyebrow="Expertise"
-        title="Grounded in the arts and humanities, with wide specialist reach."
-        description="The core focus is academic writing in English Literature and History, alongside substantial editorial experience across professional and technical fields."
-      >
-        <Stack direction="row" spacing={1.2} useFlexGap flexWrap="wrap">
-          {expertiseAreas.map((area) => (
-            <Chip
-              key={area}
-              label={area}
-              sx={{
-                backgroundColor: "background.paper",
-                border: "1px solid",
-                borderColor: "divider",
-                color: "text.secondary",
-              }}
-            />
-          ))}
-        </Stack>
-      </Section>
-
-      <Section
-        id="process"
-        eyebrow="Process"
-        title="Clear editorial work, delivered in a practical format."
-        description="Edits are made directly in your document with Track Changes and concise comments, so you can review every intervention with confidence."
-      >
-        <Box
-          sx={{
-            display: "grid",
-            gridTemplateColumns: {
-              xs: "1fr",
-              sm: "repeat(2, minmax(0, 1fr))",
-              lg: "repeat(3, minmax(0, 1fr))",
-            },
-            gap: { xs: 2.5, sm: 2.75, lg: 3.25 },
-            maxWidth: 900,
-            mx: "auto",
-          }}
-        >
-          {[
-            "Works in Microsoft Word using Track Changes and comments",
-            "Provides feedback that is direct, readable, and proportionate to the brief",
-            "Returns an edited document and, where useful, an accompanying style sheet",
-          ].map((item) => (
-            <ContentPanel
-              key={item}
-              sx={{
-                maxWidth: { lg: 286 },
-                width: "100%",
-                justifySelf: "center",
-              }}
-            >
-              <Typography variant="body1" color="text.secondary">
-                {item}
-              </Typography>
-            </ContentPanel>
-          ))}
-        </Box>
-      </Section>
-
-      <Section
-        id="credentials"
-        eyebrow="Credentials"
-        title="Academic depth paired with long publishing experience."
-      >
-        <Box sx={{ maxWidth: 900, mx: "auto" }}>
-          <Grid container spacing={{ xs: 2, md: 2 }}>
-            {[
-              "PhD in English Literature",
-              "20 years in publishing",
-              "Approximately 30 peer-reviewed articles",
-              "More than 100 articles for Reuters",
-              "Level 6 CISI diploma",
-            ].map((credential) => (
-              <Grid item xs={12} sm={6} md={4} key={credential}>
-                <Paper
-                  elevation={0}
-                  sx={{
-                    p: 3,
-                    height: "100%",
-                    border: "1px solid",
-                    borderColor: "divider",
-                    backgroundColor: "background.paper",
-                    borderRadius: 4,
-                  }}
-                >
-                  <Typography variant="body1">{credential}</Typography>
-                </Paper>
-              </Grid>
-            ))}
-          </Grid>
-
-          <Box sx={{ mt: { xs: 3.5, md: 4 } }}>
-            <CiepMembershipPanel />
+export const HomePage = (): JSX.Element => (
+  <>
+    <Box sx={{ bgcolor: "background.paper", borderBottom: "1px solid", borderColor: "divider" }}>
+      <Container maxWidth="lg" sx={{ py: { xs: 5, md: 8 } }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.7fr) minmax(0, 1fr)" }, gap: { xs: 4, md: 7 }, alignItems: "center" }}>
+          <Stack spacing={2.5}>
+            <Typography variant="overline" color="text.secondary">Academic proofreading · Cambridge</Typography>
+            <Typography variant="h1">I help you prepare your writing for publication.</Typography>
+            <Typography color="text.secondary" sx={{ maxWidth: 620 }}>
+              I’m Gareth Reeves, a freelance proofreader with a PhD in English literature.
+              I check your writing with care for your meaning, your voice and the details.
+            </Typography>
+            <Stack direction={{ xs: "column", sm: "row" }} gap={1.5}>
+              <Button component={RouterLink} to="/contact" variant="contained" endIcon={<ArrowForwardRoundedIcon />}>Request a quote</Button>
+              <Button component={RouterLink} to="/about" variant="text">About me</Button>
+            </Stack>
+          </Stack>
+          <Box sx={{ borderLeft: { md: "2px solid" }, borderColor: { md: "divider" }, pl: { md: 4 }, py: 1 }}>
+            <Typography variant="h2" sx={{ fontSize: "1.5rem", mb: 2 }}>A careful final read</Typography>
+            <Typography color="text.secondary" sx={{ mb: 2 }}>I look for spelling, grammar, punctuation and consistency issues before you submit or publish your work.</Typography>
+            <Typography color="text.secondary">I work in Microsoft Word, using Track Changes and comments so you can review my suggestions.</Typography>
           </Box>
         </Box>
-      </Section>
-
-      <Section
-        id="testimonial"
-        eyebrow="Testimonial"
-        title="Trusted by clients who need reliable, thoughtful editorial work."
-      >
-        <Box
-          sx={{
-            maxWidth: { xs: "100%", md: 620 },
-            mx: { xs: 0, md: "auto" },
-          }}
-        >
-          <ContentPanel
-            sx={{
-              px: { xs: 2.75, sm: 3.25, md: 3.75 },
-              py: { xs: 3, md: 3.5 },
-              borderRadius: { xs: 2.25, sm: 3, md: 3 },
-            }}
-          >
-            <Stack spacing={1.5} maxWidth={430}>
-              <Typography
-                variant="h3"
-                sx={{ fontSize: "1.55rem", lineHeight: 1.45 }}
-              >
-                “truly reliable”
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                Helena S (University of Cambridge)
-              </Typography>
-            </Stack>
-          </ContentPanel>
-        </Box>
-      </Section>
-
-      <Section
-        id="portfolio"
-        eyebrow="Portfolio"
-        title="Selected examples of editorial work."
-        description="Selected work can be presented by publication type, project scale, and subject area."
-      >
-        <Box
-          sx={{
-            mt: { xs: 0, md: -0.5 },
-            display: "grid",
-            gridTemplateColumns: {
-              xs: "1fr",
-              sm: "repeat(2, minmax(0, 1fr))",
-              lg: "repeat(3, minmax(0, 1fr))",
-            },
-            gap: { xs: 2.5, sm: 2.75, lg: 3 },
-            maxWidth: 870,
-            mx: "auto",
-          }}
-        >
-          {portfolioGroups.map((group) => (
-            <ContentPanel
-              key={group.title}
-              sx={{
-                maxWidth: { lg: 276 },
-                width: "100%",
-                justifySelf: "center",
-              }}
-            >
-              <Stack spacing={1.75}>
-                <Typography
-                  variant="h3"
-                  sx={{
-                    lineHeight: 1.3,
-                    minHeight: { lg: 48 },
-                    maxWidth: group.title === "Journal Articles and Reviews" ? 220 : "none",
-                  }}
-                >
-                  {group.title}
-                </Typography>
-                <Stack spacing={1.1}>
-                  {group.items.map((item) => (
-                    <Link
-                      key={item}
-                      href="#"
-                      underline="hover"
-                      color="text.secondary"
-                      sx={{ width: "fit-content" }}
-                    >
-                      {item}
-                    </Link>
-                  ))}
-                </Stack>
-              </Stack>
-            </ContentPanel>
-          ))}
-        </Box>
-      </Section>
-
-      <Section
-        id="contact"
-        eyebrow="Contact"
-        title="Request a quote or ask about your project."
-        description="Send the basic details below and you will have a clear sense of scope, timing, and the level of editing that best fits the work."
-        disableDivider
-      >
-        <ContactForm />
-      </Section>
+      </Container>
     </Box>
-  );
-};
+    <Section id="services" title="How I can help" description="I proofread books, theses, journal articles, reports and specialist writing. I’ll discuss your brief with you before we agree the scope.">
+      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" }, gap: 2.5 }}>
+        {[
+          { title: "Spelling, grammar and punctuation", text: "I look for mistakes that interrupt your reader or obscure your meaning, from a misplaced apostrophe to an overlooked word." },
+          { title: "Consistency throughout", text: "I check that spelling choices, capitalisation and punctuation are consistent. Let me know if your publisher or organisation has a style guide." },
+          { title: "Theses and dissertations", text: "I draw on my experience of doctoral research when reading academic work. I’ll need your institution’s proofreading policy so we can agree what is permitted." },
+        ].map(({ title, text }) => <ContentPanel key={title}><Typography variant="h3" gutterBottom>{title}</Typography><Typography color="text.secondary">{text}</Typography></ContentPanel>)}
+      </Box>
+      <Typography color="text.secondary" maxWidth={800}>
+        Proofreading is a final check of your text. If your draft needs substantial rewriting or changes to its argument or structure, tell me about it so we can discuss whether proofreading is the right next step.
+      </Typography>
+    </Section>
+    <Section id="process" title="Working with me">
+      <Box component="ol" sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" }, gap: 3, listStyle: "none", p: 0, m: 0 }}>
+        {[
+          { title: "Tell me about your project", text: "Send me your document type, approximate word count and deadline. A short sample helps me understand the work." },
+          { title: "Agree the details", text: "I’ll review your enquiry and discuss the scope, availability and fee with you before work begins." },
+          { title: "Review my suggestions", text: "I return your Word document with tracked changes and comments. We can agree a style sheet if your project needs one." },
+        ].map(({ title, text }, index) => <Box component="li" key={title} sx={{ borderTop: "1px solid", borderColor: "divider", pt: 2 }}>
+          <Typography color="primary" fontWeight={600} sx={{ mb: 1 }}>{String(index + 1).padStart(2, "0")}</Typography>
+          <Typography variant="h3" gutterBottom>{title}</Typography><Typography color="text.secondary">{text}</Typography>
+        </Box>)}
+      </Box>
+    </Section>
+    <Section id="background" title="An understanding of academic writing">
+      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.4fr 1fr" }, gap: 4, alignItems: "center" }}>
+        <Stack spacing={2}>
+          <Typography color="text.secondary">My PhD is in English literature. Having worked on a thesis myself, I understand the care that goes into a substantial piece of research and the importance of preserving the author’s meaning.</Typography>
+          <Link component={RouterLink} to="/about">More about my background</Link>
+        </Stack>
+        <Box component="figure" sx={{ m: 0, p: 3, bgcolor: "background.paper", borderLeft: "3px solid", borderColor: "primary.main" }}>
+          <Typography component="blockquote" sx={{ m: 0, fontSize: "1.65rem", mb: 1 }}>“truly reliable”</Typography>
+          <Typography component="figcaption" variant="body2" color="text.secondary">Helena S, client<br />University of Cambridge</Typography>
+        </Box>
+      </Box>
+    </Section>
+    <Container maxWidth="lg" sx={{ pb: 4 }}>
+      <Box sx={{ borderTop: "1px solid", borderColor: "divider", pt: 4 }}>
+        <Stack direction={{ xs: "column", sm: "row" }} justifyContent="space-between" alignItems={{ xs: "flex-start", sm: "center" }} gap={3}>
+          <Box><Typography variant="h2" gutterBottom>Tell me what you’re working on.</Typography><Typography color="text.secondary">I’ll help you work out whether my proofreading service suits your project.</Typography></Box>
+          <Button component={RouterLink} to="/contact" variant="contained" sx={{ flexShrink: 0 }}>Request a quote</Button>
+        </Stack>
+      </Box>
+    </Container>
+  </>
+);

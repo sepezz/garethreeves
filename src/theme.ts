@@ -24,7 +24,7 @@ export const getTheme = (mode: PaletteMode) =>
     typography: {
       fontFamily: '"Helvetica Neue", "Arial", sans-serif',
       h1: {
-        fontSize: "clamp(2.35rem, 7vw, 4.6rem)",
+        fontSize: "clamp(2.1rem, 4.4vw, 3.5rem)",
         lineHeight: 1.1,
         letterSpacing: "-0.03em",
         fontWeight: 500,
@@ -45,8 +45,16 @@ export const getTheme = (mode: PaletteMode) =>
         lineHeight: 1.75,
       },
       body2: {
-        fontSize: "0.96rem",
+        fontSize: "1rem",
         lineHeight: 1.7,
+      },
+      caption: {
+        fontSize: "0.875rem",
+        lineHeight: 1.6,
+      },
+      overline: {
+        fontSize: "0.875rem",
+        letterSpacing: "0.08em",
       },
       button: {
         textTransform: "none",
@@ -55,7 +63,7 @@ export const getTheme = (mode: PaletteMode) =>
       },
     },
     shape: {
-      borderRadius: 18,
+      borderRadius: 8,
     },
     components: {
       MuiContainer: {
@@ -127,7 +135,7 @@ export const getTheme = (mode: PaletteMode) =>
                 : "rgba(243, 245, 242, 0.03)",
           },
           notchedOutline: {
-            borderColor: mode === "light" ? "#d6d0c4" : "#4d5853",
+            borderColor: mode === "light" ? "#858a80" : "#829188",
           },
         },
       },

@@ -1,252 +1,47 @@
-import { ChangeEvent, FormEvent, useState } from "react";
-import {
-  Alert,
-  Box,
-  Button,
-  Divider,
-  Link,
-  Paper,
-  Stack,
-  TextField,
-  Tooltip,
-  Typography,
-} from "@mui/material";
+import type { FormEvent } from "react";
+import { Alert, Box, Button, Link, Paper, Stack, TextField, Typography } from "@mui/material";
+import { Link as RouterLink } from "react-router-dom";
 import { CONTACT_EMAIL } from "../constants/site";
-
-type FormState = {
-  name: string;
-  email: string;
-  wordCount: string;
-  deadline: string;
-  message: string;
-};
-
-const initialState: FormState = {
-  name: "",
-  email: "",
-  wordCount: "",
-  deadline: "",
-  message: "",
-};
+import { useContact } from "./ContactProvider";
 
 export const ContactForm = (): JSX.Element => {
-  const [formState, setFormState] = useState<FormState>(initialState);
-  const [submitted, setSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  const handleChange =
-    (field: keyof FormState) =>
-    (
-      event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-    ): void => {
-      setSubmitted(false);
-      setErrorMessage(null);
-      setFormState((current) => ({
-        ...current,
-        [field]: event.target.value,
-      }));
-    };
-
-  const encode = (data: Record<string, string>): string => {
-    return Object.keys(data)
-      .map(
-        (key) => encodeURIComponent(key) + "=" + encodeURIComponent(data[key]),
-      )
-      .join("&");
-  };
-
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
+  const { fields, change, submit, submitting, status } = useContact();
+  const handleSubmit = (event: FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
-    setIsSubmitting(true);
-    setSubmitted(false);
-    setErrorMessage(null);
-
-    try {
-      const { name, email, wordCount, deadline, message } = formState;
-      const response = await fetch("/", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: encode({
-          "form-name": "contact",
-          name,
-          email,
-          wordCount,
-          deadline,
-          message,
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error("Form submission failed");
-      }
-
-      setSubmitted(true);
-      setFormState(initialState);
-    } catch (error) {
-      console.error(error);
-      setErrorMessage(
-        `Something went wrong. Please try again or email ${CONTACT_EMAIL}.`,
-      );
-    } finally {
-      setIsSubmitting(false);
-    }
+    void submit();
   };
-
   return (
-    <Paper
-      elevation={0}
-      sx={{
-        maxWidth: 680,
-        mx: "auto",
-        px: { xs: 2, sm: 2.5, md: 4.5 },
-        py: { xs: 2.5, sm: 3, md: 4.5 },
-        border: "1px solid",
-        borderColor: "divider",
-        backgroundColor: "background.paper",
-        borderRadius: { xs: 2.25, sm: 3, md: 4 },
-        overflow: "hidden",
-      }}
-    >
-      <Stack spacing={{ xs: 3, md: 3.5 }}>
-        <Box sx={{ maxWidth: 560 }}>
-          <Typography variant="body2" color="text.secondary">
-            Please include a 500-word sample from the middle of your work.
-          </Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.8 }}>
-            You can also email directly at{" "}
-            <Tooltip title={`Email ${CONTACT_EMAIL}`} arrow>
-              <Link
-                href={`mailto:${CONTACT_EMAIL}`}
-                color="text.primary"
-                underline="hover"
-              >
-                {CONTACT_EMAIL}
-              </Link>
-            </Tooltip>
-          </Typography>
+    <Paper variant="outlined" sx={{ p: { xs: 2.5, sm: 4 }, borderRadius: 2 }}>
+      <Box component="form" name="contact" method="POST" action="/enquiry-sent.html"
+        onSubmit={handleSubmit} aria-busy={submitting}>
+        <input type="hidden" name="form-name" value="contact" />
+        <Box sx={{ display: "none" }} aria-hidden="true">
+          <label>Leave this field empty<input name="bot-field" value={fields["bot-field"]} onChange={(event) => change("bot-field", event.target.value)} autoComplete="off" tabIndex={-1} /></label>
         </Box>
-
-        <Divider />
-
-        {submitted ? (
-          <Alert
-            severity="success"
-            sx={(theme) => ({
-              borderRadius: 3,
-              backgroundColor:
-                theme.palette.mode === "light"
-                  ? "rgba(92, 104, 98, 0.08)"
-                  : "rgba(147, 163, 154, 0.12)",
-              color: "text.primary",
-              "& .MuiAlert-icon": {
-                color: "primary.main",
-              },
-            })}
-          >
-            Thanks - your enquiry has been sent successfully. Gareth will get
-            back to you soon.
-          </Alert>
-        ) : null}
-
-        {errorMessage ? (
-          <Alert
-            severity="error"
-            sx={(theme) => ({
-              borderRadius: 3,
-              backgroundColor:
-                theme.palette.mode === "light"
-                  ? "rgba(138, 131, 118, 0.1)"
-                  : "rgba(167, 159, 147, 0.12)",
-              color: "text.primary",
-              "& .MuiAlert-icon": {
-                color: "secondary.main",
-              },
-            })}
-          >
-            {errorMessage}
-          </Alert>
-        ) : null}
-
-        <Box
-          component="form"
-          name="contact"
-          method="POST"
-          data-netlify="true"
-          data-netlify-honeypot="bot-field"
-          onSubmit={handleSubmit}
-        >
-          <input type="hidden" name="form-name" value="contact" />
-          <input type="hidden" name="bot-field" />
-
-          <Stack spacing={{ xs: 2.25, md: 2.75 }}>
-            <TextField
-              label="Name"
-              name="name"
-              value={formState.name}
-              onChange={handleChange("name")}
-              required
-            />
-            <TextField
-              label="Email"
-              name="email"
-              type="email"
-              value={formState.email}
-              onChange={handleChange("email")}
-              required
-            />
-            <TextField
-              label="Word count"
-              name="wordCount"
-              value={formState.wordCount}
-              onChange={handleChange("wordCount")}
-              helperText="Approximate is fine."
-            />
-            <Stack spacing={1}>
-              <Typography variant="body2" color="text.secondary">
-                Deadline
-              </Typography>
-              <TextField
-                name="deadline"
-                type="date"
-                value={formState.deadline}
-                onChange={handleChange("deadline")}
-                inputProps={{ "aria-label": "Deadline" }}
-              />
+        <Stack spacing={3}>
+          <Typography variant="body2" color="text.secondary">Fields marked * are required. An approximate word count is fine.</Typography>
+          {status === "success" && <Alert severity="success" role="status">Thank you for your enquiry. Your message has been sent, and I’ll be in touch soon.</Alert>}
+          {status === "error" && <Alert severity="error">Your message could not be sent. Your details are still here: please try again, or <Link href={`mailto:${CONTACT_EMAIL}`}>email me</Link>.</Alert>}
+          <Box component="fieldset" disabled={submitting} sx={{ border: 0, p: 0, m: 0, minWidth: 0 }}>
+            <Stack spacing={2.75}>
+              <TextField id="contact-name" label="Your name" name="name" autoComplete="name" value={fields.name} onChange={(e) => change("name", e.target.value)} required inputProps={{ maxLength: 200 }} />
+              <TextField id="contact-email" label="Email address" name="email" type="email" autoComplete="email" value={fields.email} onChange={(e) => change("email", e.target.value)} required inputProps={{ maxLength: 320 }} />
+              <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+                <TextField id="contact-word-count" label="Word count (optional)" name="wordCount" value={fields.wordCount} onChange={(e) => change("wordCount", e.target.value)} inputProps={{ inputMode: "numeric", maxLength: 40 }} />
+                <TextField id="contact-deadline" label="Deadline (optional)" name="deadline" type="date" InputLabelProps={{ shrink: true }} value={fields.deadline} onChange={(e) => change("deadline", e.target.value)} />
+              </Stack>
+              <TextField id="contact-message" label="About your project" name="message" value={fields.message} onChange={(e) => change("message", e.target.value)} multiline minRows={4} required
+                helperText="Tell me what you’re writing, who it is for and anything you would like me to check." inputProps={{ maxLength: 10000 }} />
+              <TextField id="contact-sample" label="Writing sample (optional)" name="sample" value={fields.sample} onChange={(e) => change("sample", e.target.value)} multiline minRows={5}
+                helperText="Paste around 500 words from the middle of your work. Leave out personal or confidential details that are not needed for a quote." inputProps={{ maxLength: 15000 }} />
             </Stack>
-            <TextField
-              label="Message"
-              name="message"
-              value={formState.message}
-              onChange={handleChange("message")}
-              multiline
-              minRows={6}
-              required
-            />
-
-            <Box>
-              <Button type="submit" variant="contained" disabled={isSubmitting}>
-                {isSubmitting ? "Sending..." : "Send Enquiry"}
-              </Button>
-            </Box>
-
-            <Typography variant="body2" color="text.secondary">
-              Prefer email? Contact{" "}
-              <Tooltip title={`Email ${CONTACT_EMAIL}`} arrow>
-                <Link
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  color="text.primary"
-                  underline="hover"
-                >
-                  {CONTACT_EMAIL}
-                </Link>
-              </Tooltip>
-            </Typography>
-          </Stack>
-        </Box>
-      </Stack>
+          </Box>
+          <Typography variant="body2" color="text.secondary">
+            I use the information you send to respond to your enquiry and discuss your project. <Link component={RouterLink} to="/privacy" sx={{ display: "inline-block" }}>Read my privacy notice</Link>.
+          </Typography>
+          <Box><Button type="submit" variant="contained" disabled={submitting}>{submitting ? "Sending…" : "Send enquiry"}</Button></Box>
+        </Stack>
+      </Box>
     </Paper>
   );
 };

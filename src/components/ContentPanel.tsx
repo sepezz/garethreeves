@@ -1,5 +1,6 @@
-import { ReactNode } from "react";
-import { Paper, SxProps, Theme } from "@mui/material";
+import type { ReactNode } from "react";
+import { Paper } from "@mui/material";
+import type { SxProps, Theme } from "@mui/material";
 
 type ContentPanelProps = {
   children: ReactNode;

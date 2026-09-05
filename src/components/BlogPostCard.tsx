@@ -1,199 +1,28 @@
+import { useState } from "react";
 import ArrowOutwardRoundedIcon from "@mui/icons-material/ArrowOutwardRounded";
 import { Box, Chip, Link, Stack, Typography } from "@mui/material";
-import { useTheme } from "@mui/material/styles";
 import { ContentPanel } from "./ContentPanel";
-import type { BlogAccessLevel } from "../lib/substack";
-import newBadgeIcon from "../assets/newIcon.png";
+import type { BlogPost } from "../lib/substack";
 
-type BlogPostCardProps = {
-  title: string;
-  excerpt: string;
-  url: string;
-  publishedAt: string;
-  publishedLabel: string;
-  tags: string[];
-  imageUrl?: string;
-  accessLevel: BlogAccessLevel;
-};
-
-const NEW_POST_WINDOW_DAYS = 7;
-
-const isNewPost = (publishedAt: string): boolean => {
-  const date = new Date(publishedAt);
-
-  if (Number.isNaN(date.getTime())) {
-    return false;
-  }
-
-  const ageInMs = Date.now() - date.getTime();
-  const maxAgeInMs = NEW_POST_WINDOW_DAYS * 24 * 60 * 60 * 1000;
-
-  return ageInMs >= 0 && ageInMs <= maxAgeInMs;
-};
-
-export const BlogPostCard = ({
-  title,
-  excerpt,
-  url,
-  publishedAt,
-  publishedLabel,
-  tags,
-  imageUrl,
-  accessLevel,
-}: BlogPostCardProps): JSX.Element => {
-  const theme = useTheme();
-  const accessLabel =
-    accessLevel === "paid"
-      ? "Paid"
-      : accessLevel === "free"
-        ? "Free"
-        : "Free";
-  const isNew = isNewPost(publishedAt);
-
+export const BlogPostCard = ({ title, excerpt, url, publishedAt, publishedLabel, tags, imageUrl, accessLevel }: BlogPost): JSX.Element => {
+  const [imageFailed, setImageFailed] = useState(false);
+  const age = Date.now() - new Date(publishedAt).getTime();
+  const isNew = age >= 0 && age < 7 * 24 * 60 * 60 * 1000;
+  const label = accessLevel === "paid" ? "Subscription" : accessLevel === "free" ? "Free" : null;
   return (
-    <ContentPanel
-      sx={{
-        height: "100%",
-        gap: 2,
-      }}
-    >
-      <Stack spacing={1.5} sx={{ flexGrow: 1 }}>
-        {imageUrl ? (
-          <Box
-            component="img"
-            src={imageUrl}
-            alt={`Featured image for ${title}`}
-            loading="lazy"
-            sx={{
-              width: "100%",
-              aspectRatio: "4 / 3",
-              objectFit: "cover",
-              borderRadius: 2.25,
-              border: "1px solid",
-              borderColor: "divider",
-            }}
-          />
-        ) : null}
-        <Stack
-          direction="row"
-          justifyContent="space-between"
-          gap={1}
-          alignItems="baseline"
-        >
-          <Stack direction="row" spacing={0.65} alignItems="center">
-            {isNew ? (
-              <Box
-                component="img"
-                src={newBadgeIcon}
-                alt="New this week"
-                sx={{
-                  width: 18,
-                  height: 18,
-                  display: "inline-block",
-                  objectFit: "contain",
-                  opacity: 0.72,
-                  filter:
-                    theme.palette.mode === "dark"
-                      ? "brightness(0) invert(1) opacity(0.82)"
-                      : "none",
-                }}
-                title="New this week"
-              />
-            ) : null}
-            <Chip
-              label={accessLabel}
-              size="small"
-              variant="outlined"
-              sx={{
-                height: 22,
-                borderRadius: 999,
-                fontSize: "0.68rem",
-                textTransform: "none",
-                letterSpacing: "0.08em",
-                backgroundColor:
-                  theme.palette.mode === "dark"
-                    ? "rgba(243, 245, 242, 0.03)"
-                    : "rgba(255, 253, 249, 0.8)",
-                borderColor: "divider",
-                color: "text.secondary",
-              }}
-            />
-          </Stack>
-          <Typography
-            variant="caption"
-            color="text.secondary"
-            sx={{ whiteSpace: "nowrap", pt: 0.15 }}
-          >
-            {publishedLabel}
-          </Typography>
-        </Stack>
-
-        <Typography
-          component="a"
-          href={url}
-          target="_blank"
-          rel="noreferrer"
-          variant="h3"
-          sx={{
-            color: "text.primary",
-            textDecoration: "none",
-            display: "block",
-            "&:hover": {
-              textDecoration: "underline",
-              textUnderlineOffset: "0.15em",
-            },
-          }}
-        >
-          {title}
-        </Typography>
-
-        <Typography
-          variant="body2"
-          color="text.secondary"
-          sx={{
-            display: "-webkit-box",
-            WebkitBoxOrient: "vertical",
-            WebkitLineClamp: 4,
-            overflow: "hidden",
-          }}
-        >
-          {excerpt}
-        </Typography>
-
-        {tags.length > 0 ? (
-          <Stack direction="row" useFlexGap flexWrap="wrap" gap={0.75}>
-            {tags.map((tag) => (
-              <Chip
-                key={tag}
-                label={tag}
-                size="small"
-                sx={{
-                  backgroundColor: "background.paper",
-                  border: "1px solid",
-                  borderColor: "divider",
-                  color: "text.secondary",
-                }}
-              />
-            ))}
-          </Stack>
-        ) : null}
+    <ContentPanel sx={{ height: "100%", gap: 2 }}>
+      {imageUrl && !imageFailed && <Box component="img" src={imageUrl} alt="" loading="lazy" decoding="async" onError={() => setImageFailed(true)}
+        sx={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: 1.5 }} />}
+      <Stack direction="row" gap={1} flexWrap="wrap" alignItems="center">
+        {isNew && <Chip label="New" size="small" />}
+        {label && <Chip label={label} size="small" variant="outlined" />}
+        {publishedLabel && <Typography component="time" dateTime={publishedAt} variant="caption" color="text.secondary">{publishedLabel}</Typography>}
       </Stack>
-
-      <Link
-        href={url}
-        target="_blank"
-        rel="noreferrer"
-        underline="hover"
-        color="text.primary"
-        sx={{
-          display: "inline-flex",
-          alignItems: "center",
-          gap: 0.5,
-          width: "fit-content",
-        }}
-      >
-        Read on Substack
-        <ArrowOutwardRoundedIcon fontSize="inherit" />
+      <Typography variant="h3" component="h2"><Link href={url} color="text.primary" underline="hover">{title}</Link></Typography>
+      {excerpt && <Typography color="text.secondary" sx={{ display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: 4, overflow: "hidden" }}>{excerpt}</Typography>}
+      {tags.length > 0 && <Stack direction="row" gap={1} flexWrap="wrap">{tags.map((tag) => <Chip key={tag} label={tag} size="small" />)}</Stack>}
+      <Link href={url} aria-label={`Read “${title}” on Substack`} sx={{ mt: "auto", display: "inline-flex", alignItems: "center", gap: 0.5 }}>
+        Read on Substack<ArrowOutwardRoundedIcon fontSize="inherit" />
       </Link>
     </ContentPanel>
   );

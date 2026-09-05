@@ -1,190 +1,36 @@
-import DescriptionRoundedIcon from "@mui/icons-material/DescriptionRounded";
-import LinkedInIcon from "@mui/icons-material/LinkedIn";
-import LocationOnRoundedIcon from "@mui/icons-material/LocationOnRounded";
-import XIcon from "@mui/icons-material/X";
-import { Box, Button, Container, Paper, Stack, Typography } from "@mui/material";
-import { useTheme } from "@mui/material/styles";
-import englandMap from "../assets/england_location_map.svg";
+import { Button, Container, Link, Stack, Typography } from "@mui/material";
+import { Link as RouterLink } from "react-router-dom";
+import { CiepMembershipPanel } from "../components/CiepMembershipPanel";
+import { PageIntro } from "../components/PageIntro";
 
-const CAMBRIDGE_MARKER_STYLE = {
-  left: "78.5%",
-  top: "60.7%",
-} as const;
-
-export const AboutPage = (): JSX.Element => {
-  const theme = useTheme();
-  const isDarkMode = theme.palette.mode === "dark";
-  const mapFilter = isDarkMode
-    ? "brightness(0.82) contrast(0.96) saturate(0.72)"
-    : "none";
-  const pinColor = isDarkMode ? "#a8bf82" : "#7aa64f";
-  const labelColor = isDarkMode ? "#f0f3ef" : "#34413a";
-  const labelShadow = isDarkMode
-    ? "0 1px 0 rgba(0, 0, 0, 0.65)"
-    : "0 1px 0 rgba(255, 255, 255, 0.65)";
-
-  return (
-    <Box sx={{ py: { xs: 7.5, sm: 8.5, md: 12 } }}>
-      <Container maxWidth="md">
-        <Stack spacing={{ xs: 2.5, sm: 3, md: 4 }}>
-          <Paper
-            elevation={0}
-            sx={{
-              p: { xs: 2.25, sm: 3, md: 6 },
-              border: "1px solid",
-              borderColor: "divider",
-              backgroundColor: "background.paper",
-              borderRadius: { xs: 2.25, sm: 3, md: 4 },
-            }}
-          >
-            <Stack spacing={{ xs: 3, md: 3.5 }} maxWidth={640}>
-              <Typography
-                variant="overline"
-                sx={{ color: "text.secondary", letterSpacing: "0.12em" }}
-              >
-                About
-              </Typography>
-              <Typography
-                variant="h1"
-                sx={{ fontSize: "clamp(2.4rem, 6vw, 3.6rem)" }}
-              >
-                Careful editorial work for serious writing.
-              </Typography>
-              <Typography variant="body1" color="text.secondary">
-                I am based in Cambridge and offer freelance academic editing
-                and proofreading for scholars, researchers, and professionals
-                who need clear, refined, submission-ready prose.
-              </Typography>
-              <Typography variant="body1" color="text.secondary">
-                My approach is measured and collaborative: I improve accuracy,
-                readability, and consistency while respecting the author’s
-                voice, argument, and disciplinary conventions.
-              </Typography>
-              <Typography variant="body1" color="text.secondary">
-                My work spans humanities research, journal publishing, and
-                specialist material across technical and regulated fields.
-              </Typography>
-
-              <Stack spacing={1.25} sx={{ pt: 0.5 }}>
-                <Typography
-                  variant="overline"
-                  sx={{ color: "text.secondary", letterSpacing: "0.12em" }}
-                >
-                  Links
-                </Typography>
-                <Stack
-                  direction={{ xs: "column", sm: "row" }}
-                  spacing={1.25}
-                  sx={{ alignItems: { xs: "stretch", sm: "flex-start" } }}
-                >
-                  <Button
-                    component="a"
-                    href="https://www.linkedin.com/in/gareth-reeves-phd-63415128/"
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="LinkedIn profile"
-                    variant="outlined"
-                    color="primary"
-                    sx={{
-                      width: { xs: "100%", sm: "auto" },
-                      minWidth: { xs: "100%", sm: 56 },
-                      px: { xs: 1.5, sm: 0.75 },
-                    }}
-                  >
-                    <LinkedInIcon />
-                  </Button>
-                  <Button
-                    component="a"
-                    href="https://x.com/GarethReeves4"
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="X profile"
-                    variant="outlined"
-                    color="primary"
-                    sx={{
-                      width: { xs: "100%", sm: "auto" },
-                      minWidth: { xs: "100%", sm: 56 },
-                      px: { xs: 1.5, sm: 0.75 },
-                    }}
-                  >
-                    <XIcon />
-                  </Button>
-                  <Button
-                    component="a"
-                    href="https://etheses.durham.ac.uk/id/eprint/16177/"
-                    target="_blank"
-                    rel="noreferrer"
-                    variant="outlined"
-                    color="primary"
-                    startIcon={<DescriptionRoundedIcon />}
-                    sx={{ width: { xs: "100%", sm: "auto" } }}
-                  >
-                    Thesis
-                  </Button>
-                </Stack>
-              </Stack>
-            </Stack>
-          </Paper>
-
-          <Paper
-            elevation={0}
-            sx={{
-              overflow: "hidden",
-              border: "1px solid",
-              borderColor: "divider",
-              backgroundColor: "background.paper",
-              borderRadius: { xs: 2.25, sm: 3, md: 4 },
-            }}
-          >
-            <Box sx={{ position: "relative" }}>
-              <Box
-                component="img"
-                src={englandMap}
-                alt="Map of England with Cambridge marked"
-                loading="lazy"
-                sx={{
-                  display: "block",
-                  width: "100%",
-                  height: "auto",
-                  filter: mapFilter,
-                }}
-              />
-              <LocationOnRoundedIcon
-                aria-hidden="true"
-                sx={{
-                  position: "absolute",
-                  ...CAMBRIDGE_MARKER_STYLE,
-                  transform: "translate(-50%, -100%)",
-                  fontSize: { xs: 40, sm: 44, md: 48 },
-                  color: pinColor,
-                  filter: "drop-shadow(0 2px 3px rgba(0, 0, 0, 0.18))",
-                  pointerEvents: "none",
-                }}
-              />
-              <Typography
-                aria-hidden="true"
-                variant="caption"
-                sx={{
-                  position: "absolute",
-                  left: CAMBRIDGE_MARKER_STYLE.left,
-                  top: CAMBRIDGE_MARKER_STYLE.top,
-                  transform: "translate(-50%, 10px)",
-                  color: labelColor,
-                  fontWeight: 700,
-                  letterSpacing: "0.14em",
-                  textTransform: "uppercase",
-                  lineHeight: 1,
-                  whiteSpace: "nowrap",
-                  textShadow: labelShadow,
-                  pointerEvents: "none",
-                }}
-              >
-                Cambridge
-              </Typography>
-            </Box>
-          </Paper>
+export const AboutPage = (): JSX.Element => (
+  <Container maxWidth="md" sx={{ py: { xs: 5, md: 8 } }}>
+    <Stack spacing={4}>
+      <PageIntro eyebrow="About me" title="I’m Gareth Reeves.">
+        <Typography color="text.secondary">I’m a freelance proofreader based in Cambridge, with a PhD in English literature.</Typography>
+      </PageIntro>
+      <Stack spacing={2} maxWidth={720}>
+        <Typography>I know how much thought goes into a piece of writing. My role is to give it a careful final read, identifying errors and inconsistencies while respecting what you want to say.</Typography>
+        <Typography>My background in English literature gives me a close interest in language and the ways writers use it. My own doctoral research also gives me an understanding of the work involved in preparing a thesis.</Typography>
+        <Typography>I use Track Changes and comments in Microsoft Word to make my suggestions clear. Before I begin, I discuss your requirements with you, including any style guide or institutional policy I need to follow.</Typography>
+        <Typography>For specialist material, I’ll look at your brief and a sample before agreeing whether I can help.</Typography>
+      </Stack>
+      <Stack spacing={1.5}>
+        <Typography variant="h2">My research and writing</Typography>
+        <Typography color="text.secondary">You can read my doctoral thesis through Durham University’s repository, or explore my writing about books on Substack.</Typography>
+        <Stack direction={{ xs: "column", sm: "row" }} gap={2} alignItems="flex-start">
+          <Link href="https://etheses.durham.ac.uk/id/eprint/16177/">Read my doctoral thesis</Link>
+          <Link component={RouterLink} to="/blog">Read my writing</Link>
+          <Link href="https://www.linkedin.com/in/gareth-reeves-phd-63415128/">My LinkedIn profile</Link>
+          <Link href="https://x.com/GarethReeves4">Find me on X</Link>
         </Stack>
-      </Container>
-    </Box>
-  );
-};
+      </Stack>
+      <CiepMembershipPanel />
+      <Stack spacing={2} alignItems="flex-start">
+        <Typography variant="h2">Have a project in mind?</Typography>
+        <Typography color="text.secondary">Tell me about your writing and when you need it. I’ll review your enquiry and discuss the next steps with you.</Typography>
+        <Button component={RouterLink} to="/contact" variant="contained">Request a quote</Button>
+      </Stack>
+    </Stack>
+  </Container>
+);

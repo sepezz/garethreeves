@@ -1,12 +1,9 @@
 import React from "react";
-import ReactDOM from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 
-ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
-  <React.StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
-  </React.StrictMode>,
-);
+const root = document.getElementById("root")!;
+const app = <React.StrictMode><BrowserRouter><App /></BrowserRouter></React.StrictMode>;
+if (root.dataset.prerendered === "true") hydrateRoot(root, app);
+else createRoot(root).render(app);

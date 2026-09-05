@@ -1,47 +1,20 @@
-import { Box, Container, Link, Stack, Tooltip, Typography } from "@mui/material";
+import { Box, Container, Link, Stack, Typography } from "@mui/material";
 import { CONTACT_EMAIL } from "../constants/site";
 import { ContactForm } from "../components/ContactForm";
+import { PageIntro } from "../components/PageIntro";
 
-export const ContactPage = (): JSX.Element => {
-  return (
-    <Box sx={{ py: { xs: 7.5, sm: 8.5, md: 12 } }}>
-      <Container maxWidth="md">
-        <Stack spacing={{ xs: 4.5, md: 5.5 }}>
-          <Stack spacing={{ xs: 1.5, md: 1.75 }} maxWidth={620} mx="auto" textAlign="center">
-            <Typography
-              variant="overline"
-              sx={{ color: "text.secondary", letterSpacing: "0.12em" }}
-            >
-              Contact
-            </Typography>
-            <Typography variant="h1" sx={{ fontSize: "clamp(2.4rem, 6vw, 3.8rem)" }}>
-              Send details of your project.
-            </Typography>
-            <Typography variant="body1" color="text.secondary">
-              Share your draft stage, approximate word count, deadline, and any
-              particular concerns, and you will receive a clear response on
-              scope, timing, and the level of editing that best suits the work.
-            </Typography>
-            <Typography
-              variant="body2"
-              color="text.secondary"
-              sx={{ overflowWrap: "anywhere" }}
-            >
-              Or email directly at{" "}
-              <Tooltip title={`Email ${CONTACT_EMAIL}`} arrow>
-                <Link
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  color="text.primary"
-                  underline="hover"
-                >
-                  {CONTACT_EMAIL}
-                </Link>
-              </Tooltip>
-            </Typography>
-          </Stack>
-          <ContactForm />
-        </Stack>
-      </Container>
+export const ContactPage = (): JSX.Element => (
+  <Container maxWidth="lg" sx={{ py: { xs: 5, md: 8 } }}>
+    <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "minmax(0, .85fr) minmax(0, 1.3fr)" }, gap: { xs: 4, md: 7 }, alignItems: "start" }}>
+      <Stack spacing={3}>
+        <PageIntro eyebrow="Contact" title="Tell me about your project.">
+          <Typography color="text.secondary">Send me a few details and I’ll discuss how I can help, my availability and a quote for the work.</Typography>
+        </PageIntro>
+        <Typography color="text.secondary">A sample of around 500 words helps me understand your writing. You can paste it into the form, or email me if you prefer to send an attachment.</Typography>
+        <Typography color="text.secondary">For a thesis or dissertation, please include a link to your institution’s proofreading policy.</Typography>
+        <Box><Typography variant="body2" color="text.secondary" gutterBottom>Prefer email?</Typography><Link href={`mailto:${CONTACT_EMAIL}`} sx={{ overflowWrap: "anywhere" }}>{CONTACT_EMAIL}</Link></Box>
+      </Stack>
+      <ContactForm />
     </Box>
-  );
-};
+  </Container>
+);
