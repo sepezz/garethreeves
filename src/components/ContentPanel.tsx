@@ -20,7 +20,7 @@ export const ContentPanel = ({
           border: "1px solid",
           borderColor: "divider",
           backgroundColor: "background.paper",
-          borderRadius: { xs: 2.25, sm: 3, md: 3 },
+          borderRadius: 1,
           display: "flex",
           flexDirection: "column",
           justifyContent: "flex-start",

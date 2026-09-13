@@ -1,9 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
+import "@fontsource-variable/newsreader/standard.css";
+import "@fontsource-variable/newsreader/standard-italic.css";
 import { Box, Container, CssBaseline, GlobalStyles, Link, Stack, ThemeProvider, Typography, useMediaQuery } from "@mui/material";
 import { Link as RouterLink, Route, Routes } from "react-router-dom";
 import { Header } from "./components/Header";
 import { RouteEffects } from "./components/RouteEffects";
 import { ContactProvider } from "./components/ContactProvider";
+import { AppearanceControl } from "./components/AppearanceControl";
 import { AboutPage } from "./pages/AboutPage";
 import { BlogPage } from "./pages/BlogPage";
 import { ContactPage } from "./pages/ContactPage";
@@ -12,7 +15,7 @@ import { PrivacyPage } from "./pages/PrivacyPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { CONTACT_EMAIL } from "./constants/site";
 import { readThemePreference, saveThemePreference, type ThemePreference } from "./lib/preferences";
-import { getTheme } from "./theme";
+import { EDITORIAL_FONT, getTheme } from "./theme";
 
 const App = (): JSX.Element => {
   const [preference, setPreference] = useState<ThemePreference>("system");
@@ -28,7 +31,7 @@ const App = (): JSX.Element => {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <GlobalStyles styles={{
-        html: { scrollPaddingTop: "100px" },
+        html: { scrollPaddingTop: "116px" },
         body: { minWidth: 280 },
         a: { textUnderlineOffset: "0.2em" },
         ":focus-visible": { outline: "3px solid", outlineColor: theme.palette.primary.main, outlineOffset: 4 },
@@ -43,7 +46,7 @@ const App = (): JSX.Element => {
         bgcolor: "background.paper", color: "text.primary", borderRadius: 1,
         "&:focus": { top: 12 },
       }}>Skip to content</Link>
-      <Header preference={preference} onPreferenceChange={changePreference} />
+      <Header />
       <RouteEffects />
       <ContactProvider>
         <Box component="main" id="main-content" tabIndex={-1} sx={{ minHeight: "60vh" }}>
@@ -61,7 +64,7 @@ const App = (): JSX.Element => {
         <Container maxWidth="lg">
           <Stack direction={{ xs: "column", sm: "row" }} justifyContent="space-between" gap={3}>
             <Stack spacing={0.5}>
-              <Typography fontWeight={600}>Gareth Reeves Editorial</Typography>
+              <Typography sx={{ fontFamily: EDITORIAL_FONT, fontSize: "1.5rem", fontWeight: 500 }}>Gareth Reeves Editorial</Typography>
               <Typography variant="body2" color="text.secondary">Academic proofreading · Cambridge</Typography>
               <Link href={`mailto:${CONTACT_EMAIL}`} sx={{ overflowWrap: "anywhere" }}>{CONTACT_EMAIL}</Link>
             </Stack>
@@ -71,9 +74,12 @@ const App = (): JSX.Element => {
               <Link component={RouterLink} to="/privacy">Privacy</Link>
             </Stack>
           </Stack>
-          <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 3 }}>
-            © {new Date().getFullYear()} Gareth Reeves. Site by <Link href="mailto:richard@hanney.xyz" color="inherit">Richard Hanney</Link>.
-          </Typography>
+          <Stack direction={{ xs: "column", sm: "row" }} justifyContent="space-between" alignItems={{ xs: "flex-start", sm: "center" }} gap={2} sx={{ mt: 4, pt: 2.5, borderTop: "1px solid", borderColor: "divider" }}>
+            <Typography variant="caption" color="text.secondary">
+              © {new Date().getFullYear()} Gareth Reeves. Site by <Link href="mailto:richard@hanney.xyz" color="inherit">Richard Hanney</Link>.
+            </Typography>
+            <AppearanceControl preference={preference} onPreferenceChange={changePreference} />
+          </Stack>
         </Container>
       </Box>
     </ThemeProvider>

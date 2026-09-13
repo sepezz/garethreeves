@@ -2,6 +2,7 @@ import { Button, Container, Link, Stack, Typography } from "@mui/material";
 import { Link as RouterLink } from "react-router-dom";
 import { CiepMembershipPanel } from "../components/CiepMembershipPanel";
 import { PageIntro } from "../components/PageIntro";
+import { DOCTORAL_THESIS } from "../constants/writing";
 
 export const AboutPage = (): JSX.Element => (
   <Container maxWidth="md" sx={{ py: { xs: 5, md: 8 } }}>
@@ -17,9 +18,10 @@ export const AboutPage = (): JSX.Element => (
       </Stack>
       <Stack spacing={1.5}>
         <Typography variant="h2">My research and writing</Typography>
-        <Typography color="text.secondary">You can read my doctoral thesis through Durham University’s repository, or explore my writing about books on Substack.</Typography>
+        <Typography color="text.secondary">My doctoral thesis at Durham University, <em>{DOCTORAL_THESIS.title}</em>, explores individualism and social utility in this period.</Typography>
+        <Typography color="text.secondary">On Substack, I’m reading my way through the Modern Library Top 100 and writing about the novels along the way.</Typography>
         <Stack direction={{ xs: "column", sm: "row" }} gap={2} alignItems="flex-start">
-          <Link href="https://etheses.durham.ac.uk/id/eprint/16177/">Read my doctoral thesis</Link>
+          <Link href={DOCTORAL_THESIS.url}>Read my doctoral thesis</Link>
           <Link component={RouterLink} to="/blog">Read my writing</Link>
           <Link href="https://www.linkedin.com/in/gareth-reeves-phd-63415128/">My LinkedIn profile</Link>
           <Link href="https://x.com/GarethReeves4">Find me on X</Link>

@@ -27,6 +27,15 @@ Deployment checks that require the existing Netlify account:
 
 These account and factual checks do not require inventing new content, changing hosting providers or sending an unsolicited message.
 
+## Editorial design review — September 2026
+
+- Added self-hosted Newsreader typography, a simpler wordmark, fine rules in place of service cards, and a footer appearance selector.
+- Updated the favicon to an outlined Newsreader G (weight 500, optical size 12) in warm cream on the existing dark green. `public/favicon.svg` is the scalable source; PNG, multi-size ICO and opaque Apple touch icon fallbacks match it. Versioned icon links refresh previously cached favicons.
+- Moved the existing, unchanged testimonial into the introduction. The user has no additional testimonials and does not want the old portrait used.
+- Added the verified thesis title, *Education or Exile: Individualism and Social Utility, 1870–1914*, from [Durham’s indexed thesis](https://etheses.durham.ac.uk/id/eprint/16177/1/Revised_thesis_2025.pdf). The existing repository link is retained; its certificate could not be validated by the browser during this review.
+- Selected Gareth’s published essays on [Brideshead Revisited](https://garethareeves.substack.com/p/modern-library-top-100-brideshead) and [The Adventures of Augie March](https://garethareeves.substack.com/p/modern-library-top-100-the-adventures) from his Modern Library Top 100 series for the homepage. These are fixed selections, not a latest-posts feed. The full writing page still uses the live feed.
+- These changes are for local review; the user requested no commit or push.
+
 ## Completed verification
 
 - Type checking, the production build and all 13 regression tests pass. The dependency audit reports zero known vulnerabilities.

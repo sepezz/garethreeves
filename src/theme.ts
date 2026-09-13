@@ -1,6 +1,8 @@
 import { createTheme } from "@mui/material/styles";
 import type { PaletteMode } from "@mui/material";
 
+export const EDITORIAL_FONT = '"Newsreader Variable", Georgia, "Times New Roman", serif';
+
 export const getTheme = (mode: PaletteMode) =>
   createTheme({
     palette: {
@@ -24,21 +26,24 @@ export const getTheme = (mode: PaletteMode) =>
     typography: {
       fontFamily: '"Helvetica Neue", "Arial", sans-serif',
       h1: {
-        fontSize: "clamp(2.1rem, 4.4vw, 3.5rem)",
-        lineHeight: 1.1,
+        fontFamily: EDITORIAL_FONT,
+        fontSize: "clamp(2.65rem, 5.3vw, 4.5rem)",
+        lineHeight: 1.08,
         letterSpacing: "-0.03em",
-        fontWeight: 500,
+        fontWeight: 400,
       },
       h2: {
-        fontSize: "clamp(1.65rem, 3vw, 2.3rem)",
-        lineHeight: 1.22,
+        fontFamily: EDITORIAL_FONT,
+        fontSize: "clamp(2rem, 3.4vw, 2.8rem)",
+        lineHeight: 1.15,
         letterSpacing: "-0.02em",
-        fontWeight: 500,
+        fontWeight: 400,
       },
       h3: {
-        fontSize: "1.15rem",
-        lineHeight: 1.35,
-        fontWeight: 600,
+        fontFamily: EDITORIAL_FONT,
+        fontSize: "1.5rem",
+        lineHeight: 1.25,
+        fontWeight: 500,
       },
       body1: {
         fontSize: "1rem",
@@ -53,8 +58,8 @@ export const getTheme = (mode: PaletteMode) =>
         lineHeight: 1.6,
       },
       overline: {
-        fontSize: "0.875rem",
-        letterSpacing: "0.08em",
+        fontSize: "0.75rem",
+        letterSpacing: "0.12em",
       },
       button: {
         textTransform: "none",
@@ -63,7 +68,7 @@ export const getTheme = (mode: PaletteMode) =>
       },
     },
     shape: {
-      borderRadius: 8,
+      borderRadius: 4,
     },
     components: {
       MuiContainer: {
@@ -85,7 +90,7 @@ export const getTheme = (mode: PaletteMode) =>
         },
         styleOverrides: {
           root: {
-            borderRadius: 999,
+            borderRadius: 4,
             paddingInline: 20,
             minHeight: 44,
             whiteSpace: "normal",
@@ -128,7 +133,7 @@ export const getTheme = (mode: PaletteMode) =>
       MuiOutlinedInput: {
         styleOverrides: {
           root: {
-            borderRadius: 16,
+            borderRadius: 4,
             backgroundColor:
               mode === "light"
                 ? "rgba(255, 253, 249, 0.72)"

@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
-import { AppBar, Box, Button, Container, Drawer, IconButton, Link, List, ListItemButton, ListItemText, MenuItem, Stack, TextField, Toolbar } from "@mui/material";
+import { AppBar, Box, Button, Container, Drawer, IconButton, Link, List, ListItemButton, ListItemText, Stack, Toolbar } from "@mui/material";
 import { Link as RouterLink, useLocation } from "react-router-dom";
-import type { ThemePreference } from "../lib/preferences";
+import { EDITORIAL_FONT } from "../theme";
 
 const navItems = [
   { label: "Home", to: "/" },
@@ -11,30 +11,21 @@ const navItems = [
   { label: "About me", to: "/about" },
   { label: "My writing", to: "/blog" },
 ];
-type HeaderProps = { preference: ThemePreference; onPreferenceChange: (value: ThemePreference) => void };
-
-export const Header = ({ preference, onPreferenceChange }: HeaderProps): JSX.Element => {
+export const Header = (): JSX.Element => {
   const [open, setOpen] = useState(false);
   const location = useLocation();
   useEffect(() => setOpen(false), [location.key]);
   const isCurrent = (to: string): boolean => `${location.pathname}${location.hash}` === to;
-  const appearance = (id: string): JSX.Element => (
-    <TextField select id={id} label="Appearance" value={preference} size="small"
-      onChange={(event) => onPreferenceChange(event.target.value as ThemePreference)} sx={{ minWidth: 115, width: "auto" }}>
-      <MenuItem value="system">System</MenuItem>
-      <MenuItem value="light">Light</MenuItem>
-      <MenuItem value="dark">Dark</MenuItem>
-    </TextField>
-  );
   return (
     <AppBar position="sticky" elevation={0} color="transparent" sx={{ bgcolor: "background.paper", borderBottom: "1px solid", borderColor: "divider" }}>
       <Container maxWidth="lg">
-        <Toolbar disableGutters sx={{ minHeight: { xs: 72, md: 80 }, gap: 2, justifyContent: "space-between" }}>
+        <Toolbar disableGutters sx={{ minHeight: { xs: 80, md: 96 }, gap: 2, justifyContent: "space-between" }}>
           <Link component={RouterLink} to="/" underline="none" color="text.primary"
-            sx={{ fontWeight: 600, fontSize: { xs: "1.1rem", sm: "1.2rem" }, letterSpacing: "-0.035em", lineHeight: 1.2 }}>
-            Gareth Reeves Editorial
+            sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 0.5 }}>
+            <Box component="span" sx={{ fontFamily: EDITORIAL_FONT, fontWeight: 500, fontSize: { xs: "1.65rem", sm: "1.85rem" }, letterSpacing: "-0.035em", lineHeight: 1 }}>Gareth Reeves</Box>
+            <Box component="span" sx={{ fontSize: "0.65rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "text.secondary" }}>Editorial</Box>
           </Link>
-          <Stack direction="row" gap={1.5} alignItems="center" sx={{ display: { xs: "none", lg: "flex" } }}>
+          <Stack direction="row" gap={1.5} alignItems="center" sx={{ display: { xs: "none", md: "flex" } }}>
             <Stack component="nav" aria-label="Main" direction="row" gap={0.25}>
               {navItems.map(({ label, to }) => <Button key={to} component={RouterLink} to={to} color="inherit"
                 aria-current={isCurrent(to) ? (to.includes("#") ? "location" : "page") : undefined}
@@ -42,11 +33,10 @@ export const Header = ({ preference, onPreferenceChange }: HeaderProps): JSX.Ele
                 {label}
               </Button>)}
             </Stack>
-            {appearance("desktop-appearance")}
             <Button component={RouterLink} to="/contact" variant="contained" aria-current={location.pathname === "/contact" ? "page" : undefined}>Request a quote</Button>
           </Stack>
           <IconButton onClick={() => setOpen(true)} aria-label="Open navigation" aria-expanded={open} aria-controls={open ? "mobile-navigation" : undefined}
-            sx={{ display: { lg: "none" }, flexShrink: 0, width: 44, height: 44 }}><MenuRoundedIcon /></IconButton>
+            sx={{ display: { md: "none" }, flexShrink: 0, width: 44, height: 44 }}><MenuRoundedIcon /></IconButton>
         </Toolbar>
       </Container>
       <Drawer anchor="right" open={open} onClose={() => setOpen(false)} PaperProps={{ sx: { width: "min(320px, 90vw)", p: 2 } }}>
@@ -62,7 +52,6 @@ export const Header = ({ preference, onPreferenceChange }: HeaderProps): JSX.Ele
           </List>
           <Button component={RouterLink} to="/contact" onClick={() => setOpen(false)} variant="contained" fullWidth sx={{ mb: 3 }}>Request a quote</Button>
         </Box>
-        {appearance("mobile-appearance")}
       </Drawer>
     </AppBar>
   );
