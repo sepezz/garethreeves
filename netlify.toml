@@ -6,6 +6,9 @@
 [build.environment]
   NODE_VERSION = "22"
 
+[context.production.environment]
+  GOOGLE_SITE_VERIFICATION = "CuThbTaveTULFrJUPCrlIrLokmb1HY5NhLew4RyMqOI"
+
 [[redirects]]
   from = "/api/substack-feed"
   to = "/.netlify/functions/substack-feed"
