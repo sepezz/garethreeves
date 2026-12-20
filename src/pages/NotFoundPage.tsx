@@ -8,7 +8,7 @@ export const NotFoundPage = (): JSX.Element => (
         <Typography color="text.secondary">The address may have changed. You can explore my proofreading services or get in touch about your project.</Typography>
       </PageIntro>
       <Button component={RouterLink} to="/" variant="contained">Back to home</Button>
-      <Button component={RouterLink} to="/contact">Contact me</Button>
+      <Button component={RouterLink} to="/contact/">Contact me</Button>
     </Stack>
   </Container>
 );

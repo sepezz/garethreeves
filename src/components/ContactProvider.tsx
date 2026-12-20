@@ -6,13 +6,23 @@ type ContactContextValue = {
   change: (field: keyof ContactFields, value: string) => void;
   submit: () => Promise<void>;
   submitting: boolean;
-  status: "idle" | "success" | "error";
+  status: "idle" | "success" | "error" | "uncertain";
 };
 const ContactContext = createContext<ContactContextValue | null>(null);
 
 export const ContactProvider = ({ children }: { children: ReactNode }): JSX.Element => {
   // Keep drafts in memory across routes. Never persist unpublished writing in browser storage.
-  const [fields, setFields] = useState<ContactFields>({ ...emptyContact });
+  const [fields, setFields] = useState<ContactFields>(() => {
+    const draft = { ...emptyContact };
+    const form = typeof document !== "undefined" && document.querySelector<HTMLFormElement>('#root form[name="contact"]');
+    if (form) {
+      const values = new FormData(form);
+      for (const key of Object.keys(draft) as (keyof ContactFields)[]) {
+        draft[key] = String(values.get(key) ?? "");
+      }
+    }
+    return draft;
+  });
   const [status, setStatus] = useState<ContactContextValue["status"]>("idle");
   const [submitting, setSubmitting] = useState(false);
   const busy = useRef(false);
@@ -22,10 +32,6 @@ export const ContactProvider = ({ children }: { children: ReactNode }): JSX.Elem
   };
   const submit = async (): Promise<void> => {
     if (busy.current) return;
-    if (!fields.name.trim() || !fields.email.trim() || !fields.message.trim()) {
-      setStatus("error");
-      return;
-    }
     busy.current = true;
     setSubmitting(true);
     setStatus("idle");
@@ -38,11 +44,14 @@ export const ContactProvider = ({ children }: { children: ReactNode }): JSX.Elem
         body: encodeContact(fields),
         signal: controller.signal,
       });
-      if (!response.ok) throw new Error("Enquiry not accepted");
+      if (!response.ok) {
+        setStatus("error");
+        return;
+      }
       setFields({ ...emptyContact });
       setStatus("success");
     } catch {
-      setStatus("error");
+      setStatus("uncertain");
     } finally {
       clearTimeout(timeout);
       busy.current = false;

@@ -11,12 +11,11 @@ Implemented decisions:
 - Used a simple agreed-brief/quote/review process. No fixed response time, rate, guaranteed availability or error-free result is promised.
 - Replaced the map with a short location statement. A portrait can be added if Gareth supplies a suitable photograph.
 
-Gareth should confirm before public deployment:
+## December 2026 update
 
-1. The retained CIEP membership and course statement is current and accurate. If it cannot be confirmed, remove the CIEP panel from About.
-2. The testimonial is genuine and permission covers the attribution used. Remove it if permission is uncertain; do not manufacture a longer quotation.
-3. The proposed enquiry workflow and optional style-sheet provision match his practice.
-4. The privacy notice reflects who can access enquiry records, his retention/deletion criteria, email notifications, service-provider arrangements and applicable transfer safeguards. The text uses retention criteria rather than inventing a duration, but those criteria still need to match actual practice. It is a draft for owner review, not a certification of legal compliance.
+The user supplied the Entry-Level Member badge and confirmed current CIEP membership, training and logo use, permission for the attributed testimonial and the optional style sheet. The writing page uses RSS only, and the two selected essays provide a static fallback. Earlier verification notes below describe the September version.
+
+The privacy notice still uses general retention criteria. Verify how access and deletion work in Netlify and email before promising a specific period. The owner should check the actual providers, notifications, applicable transfer safeguards and retention rules for declined and accepted work.
 
 Deployment checks that require the existing Netlify account:
 
@@ -44,3 +43,13 @@ These account and factual checks do not require inventing new content, changing 
 - Checked the generated HTML for all five pages and the not-found page. Verified canonical links, social metadata, identity data and the five-entry sitemap using a temporary test origin, then rebuilt without that test origin. Local preview returns the correct pages and a real HTTP 404.
 - Initial JavaScript decreased from approximately 450.33 kB to 417.81 kB; the 15.24 kB writing-feed chunk loads separately. Removed the unused 468.57 kB map and stopped tracking installed dependencies and generated files.
 - No public deployment or real enquiry submission has been performed.
+
+## Service pages
+
+Gareth accepts clients across the UK and is based in Cambridge. Fees and return dates are agreed per project. The Services FAQs make no fixed pricing, turnaround, confidentiality or retention commitments. The four service pages include guidance on preparing a document for proofreading.
+
+## Resources
+
+The six first-person guides in src/constants/resources.ts are drafts for Gareth’s approval before deployment. Keep fees individual to each project. Omit published prices, industry benchmarks, example costs and links to rate tables. The examples are illustrative and do not describe clients. Add actual publication dates only once known.
+
+The HTML checklist reads src/constants/checklist.json. After editing it, run `python3 scripts/checklist.py` with ReportLab installed and check the one-page PDF in public/. Keep each item to one line.

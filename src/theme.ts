@@ -106,6 +106,7 @@ export const getTheme = (mode: PaletteMode) =>
           contained: {
             backgroundColor: mode === "light" ? "#5c6862" : "#8ea096",
             color: mode === "light" ? undefined : "#151917",
+            ...(mode === "dark" && { "&:hover": { backgroundColor: "#93a39a" } }),
           },
         },
       },
@@ -126,6 +127,7 @@ export const getTheme = (mode: PaletteMode) =>
       },
       MuiTextField: {
         defaultProps: {
+          InputLabelProps: { shrink: true },
           variant: "outlined",
           fullWidth: true,
         },

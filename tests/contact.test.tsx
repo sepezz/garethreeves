@@ -46,3 +46,29 @@ describe("Enquiry form", () => {
     expect(fetch).toHaveBeenCalledTimes(2);
   });
 });
+
+it("identifies whitespace in the form before attempting delivery", () => {
+  const fetch = vi.fn();
+  vi.stubGlobal("fetch", fetch);
+  renderContact();
+  fillRequired();
+  const name = screen.getByLabelText(/Your name/);
+  fireEvent.change(name, { target: { value: "   " } });
+  fireEvent.click(screen.getByRole("button", { name: "Send enquiry" }));
+  expect(document.activeElement).toBe(name);
+  expect(screen.getByText("Please enter your name.")).toBeTruthy();
+  expect(fetch).not.toHaveBeenCalled();
+});
+
+it("focuses uncertain delivery feedback and keeps the sample", async () => {
+  vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new DOMException("Timed out", "AbortError")));
+  renderContact();
+  fillRequired();
+  const sample = screen.getByLabelText(/Writing sample/) as HTMLTextAreaElement;
+  fireEvent.change(sample, { target: { value: "A fictional sample" } });
+  fireEvent.click(screen.getByRole("button", { name: "Send enquiry" }));
+  const alert = await screen.findByRole("alert");
+  expect(document.activeElement).toBe(alert);
+  expect(alert.textContent).toContain("can’t confirm");
+  expect(sample.value).toBe("A fictional sample");
+});

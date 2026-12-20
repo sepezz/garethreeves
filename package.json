@@ -7,7 +7,7 @@
     "dev": "vite --config vite.config.ts",
     "check": "tsc -b",
     "test": "vitest run",
-    "build": "npm run check && vite build --config vite.config.ts && vite build --config vite.config.ts --ssr src/entry-server.tsx --outDir .ssr && node scripts/prerender.mjs",
+    "build": "npm run check && vite build --config vite.config.ts && vite build --config vite.config.ts --ssr src/entry-server.tsx --outDir .ssr && NODE_ENV=production node scripts/prerender.mjs",
     "preview": "vite preview --config vite.config.ts"
   },
   "dependencies": {
@@ -29,6 +29,6 @@
     "jsdom": "^26.1.0",
     "typescript": "^5.6.3",
     "vite": "^7.3.1",
-    "vitest": "^3.2.7"
+    "vitest": "^4.1.12"
   }
 }

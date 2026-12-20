@@ -28,11 +28,11 @@ const prerenderedPreview = (): Plugin => ({
       if (!req.url || !["GET", "HEAD"].includes(req.method || "")) return next();
       const url = new URL(req.url, "http://localhost");
       const pathname = url.pathname.replace(/\/+$/, "") || "/";
-      if (["/about", "/blog", "/contact", "/privacy"].includes(pathname)) {
+      const output = resolve(server.config.root, server.config.build.outDir);
+      const file = resolve(output, "." + pathname);
+      if (pathname !== "/" && file.startsWith(output + "/") && existsSync(resolve(file, "index.html"))) {
         req.url = pathname + "/index.html" + url.search;
       } else if (pathname !== "/" && !pathname.startsWith("/api/") && req.headers.accept?.includes("text/html")) {
-        const output = resolve(server.config.root, server.config.build.outDir);
-        const file = resolve(output, "." + pathname);
         if (!file.startsWith(output + "/") || !existsSync(file)) {
           res.statusCode = 404;
           res.setHeader("Content-Type", "text/html; charset=utf-8");
@@ -58,9 +58,9 @@ export default defineConfig(({ mode }) => {
     },
     ssr: { noExternal: [/^@mui\//, /^@emotion\//] },
     server: {
-      proxy: Object.fromEntries([["feed", "/feed"], ["archive", "/archive"]].map(([name, path]) => [
-        "/api/substack-" + name, { target: publication, changeOrigin: true, secure: true, rewrite: () => path, proxyTimeout: 8000 },
-      ])),
+      proxy: {
+        "/api/substack-feed": { target: publication, changeOrigin: true, secure: true, rewrite: () => "/feed", proxyTimeout: 8000 },
+      },
     },
   };
 });

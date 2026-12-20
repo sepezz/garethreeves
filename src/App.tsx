@@ -1,15 +1,20 @@
 import { useEffect, useMemo, useState } from "react";
-import "@fontsource-variable/newsreader/standard.css";
-import "@fontsource-variable/newsreader/standard-italic.css";
+import "@fontsource-variable/newsreader/wght.css";
+import "@fontsource-variable/newsreader/wght-italic.css";
 import { Box, Container, CssBaseline, GlobalStyles, Link, Stack, ThemeProvider, Typography, useMediaQuery } from "@mui/material";
 import { Link as RouterLink, Route, Routes } from "react-router-dom";
 import { Header } from "./components/Header";
 import { RouteEffects } from "./components/RouteEffects";
 import { ContactProvider } from "./components/ContactProvider";
 import { AppearanceControl } from "./components/AppearanceControl";
+import { ResourcesPage, GuidePage, ChecklistPage } from "./pages/ResourcesPage";
+import { guides, checklistPath, resourcePath } from "./constants/resources";
 import { AboutPage } from "./pages/AboutPage";
 import { BlogPage } from "./pages/BlogPage";
 import { ContactPage } from "./pages/ContactPage";
+import { services } from "./constants/services";
+import { ServicePage } from "./pages/ServicePage";
+import { ServicesPage } from "./pages/ServicesPage";
 import { HomePage } from "./pages/HomePage";
 import { PrivacyPage } from "./pages/PrivacyPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
@@ -17,7 +22,34 @@ import { CONTACT_EMAIL } from "./constants/site";
 import { readThemePreference, saveThemePreference, type ThemePreference } from "./lib/preferences";
 import { EDITORIAL_FONT, getTheme } from "./theme";
 
+export const CopyrightYear = (): JSX.Element => {
+  // Start with the year from this document, even if the browser is in a new year.
+  const [year, setYear] = useState(() => {
+    const initial = typeof document !== "undefined" && document.getElementById("root")?.dataset.year;
+    return initial || String(new Date().getFullYear());
+  });
+  useEffect(() => {
+    let timer: number;
+    const update = (): void => {
+      const now = new Date();
+      setYear(String(now.getFullYear()));
+      const next = new Date(now.getFullYear() + 1, 0, 1);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(update, Math.min(next.getTime() - now.getTime(), 86400000));
+    };
+    update();
+    window.addEventListener("pageshow", update);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("pageshow", update);
+    };
+  }, []);
+  return <>{year}</>;
+};
+
 const App = (): JSX.Element => {
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [preference, setPreference] = useState<ThemePreference>("system");
   const systemDark = useMediaQuery("(prefers-color-scheme: dark)");
   useEffect(() => setPreference(readThemePreference()), []);
@@ -34,7 +66,7 @@ const App = (): JSX.Element => {
         html: { scrollPaddingTop: "116px" },
         body: { minWidth: 280 },
         a: { textUnderlineOffset: "0.2em" },
-        ":focus-visible": { outline: "3px solid", outlineColor: theme.palette.primary.main, outlineOffset: 4 },
+        ":focus-visible, .MuiButtonBase-root:focus-visible": { outline: "3px solid", outlineColor: theme.palette.primary.main, outlineOffset: 4 },
         "#main-content:focus, section[tabindex]:focus": { outline: "none" },
         "::selection": { backgroundColor: mode === "light" ? "#d9ddd7" : "#43564a" },
         "@media (prefers-reduced-motion: reduce)": {
@@ -46,16 +78,23 @@ const App = (): JSX.Element => {
         bgcolor: "background.paper", color: "text.primary", borderRadius: 1,
         "&:focus": { top: 12 },
       }}>Skip to content</Link>
-      <Header />
+      <Header ready={ready} />
       <RouteEffects />
       <ContactProvider>
         <Box component="main" id="main-content" tabIndex={-1} sx={{ minHeight: "60vh" }}>
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/blog" element={<BlogPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/services/" element={<ServicesPage />} />
+            {services.map(service => (
+              <Route key={service.path} path={service.path} element={<ServicePage service={service} />} />
+            ))}
+            <Route path={resourcePath} element={<ResourcesPage />} />
+            <Route path={checklistPath} element={<ChecklistPage />} />
+            {guides.map(guide => <Route key={guide.path} path={guide.path} element={<GuidePage guide={guide} />} />)}
+            <Route path="/about/" element={<AboutPage />} />
+            <Route path="/blog/" element={<BlogPage />} />
+            <Route path="/contact/" element={<ContactPage />} />
+            <Route path="/privacy/" element={<PrivacyPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Box>
@@ -69,16 +108,19 @@ const App = (): JSX.Element => {
               <Link href={`mailto:${CONTACT_EMAIL}`} sx={{ overflowWrap: "anywhere" }}>{CONTACT_EMAIL}</Link>
             </Stack>
             <Stack component="nav" aria-label="Footer" direction="row" gap={3} alignItems="flex-start" flexWrap="wrap">
-              <Link component={RouterLink} to="/#services">Services</Link>
-              <Link component={RouterLink} to="/contact">Contact</Link>
-              <Link component={RouterLink} to="/privacy">Privacy</Link>
+              <Link component={RouterLink} to="/services/">Services</Link>
+              <Link component={RouterLink} to={resourcePath}>Resources</Link>
+              <Link component={RouterLink} to="/about/">About me</Link>
+              <Link component={RouterLink} to="/blog/">My writing</Link>
+              <Link component={RouterLink} to="/contact/">Contact</Link>
+              <Link component={RouterLink} to="/privacy/">Privacy</Link>
             </Stack>
           </Stack>
           <Stack direction={{ xs: "column", sm: "row" }} justifyContent="space-between" alignItems={{ xs: "flex-start", sm: "center" }} gap={2} sx={{ mt: 4, pt: 2.5, borderTop: "1px solid", borderColor: "divider" }}>
             <Typography variant="caption" color="text.secondary">
-              © {new Date().getFullYear()} Gareth Reeves. Site by <Link href="mailto:richard@hanney.xyz" color="inherit">Richard Hanney</Link>.
+              © <CopyrightYear /> Gareth Reeves. Site by <Link href="mailto:richard@hanney.xyz" color="inherit">Richard Hanney</Link>.
             </Typography>
-            <AppearanceControl preference={preference} onPreferenceChange={changePreference} />
+            {ready && <AppearanceControl preference={preference} onPreferenceChange={changePreference} />}
           </Stack>
         </Container>
       </Box>

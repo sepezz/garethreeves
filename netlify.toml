@@ -1,5 +1,5 @@
 [build]
-  command = "npm run build"
+  command = "npm test && npm run build"
   publish = "dist"
   functions = "netlify/functions"
 
@@ -11,12 +11,44 @@
   to = "/.netlify/functions/substack-feed"
   status = 200
 
-[[redirects]]
-  from = "/api/substack-archive"
-  to = "/.netlify/functions/substack-archive"
-  status = 200
+[images]
+  remote_images = ['^https://substackcdn\.com/image/.*$']
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Content-Security-Policy = "base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'"
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' https://substackcdn.com; style-src 'self' 'unsafe-inline'"
+
+# Vite fingerprints all assets under this path.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
 
 # Known routes have prerendered HTML and remain usable without JavaScript.
+[[redirects]]
+  from = "/services"
+  to = "/services/index.html"
+  status = 200
+[[redirects]]
+  from = "/services/academic-proofreading"
+  to = "/services/academic-proofreading/index.html"
+  status = 200
+[[redirects]]
+  from = "/services/thesis-and-dissertation-proofreading"
+  to = "/services/thesis-and-dissertation-proofreading/index.html"
+  status = 200
+[[redirects]]
+  from = "/services/journal-article-proofreading"
+  to = "/services/journal-article-proofreading/index.html"
+  status = 200
+[[redirects]]
+  from = "/services/book-proofreading"
+  to = "/services/book-proofreading/index.html"
+  status = 200
 [[redirects]]
   from = "/about"
   to = "/about/index.html"
@@ -32,6 +64,39 @@
 [[redirects]]
   from = "/privacy"
   to = "/privacy/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/resources"
+  to = "/resources/index.html"
+  status = 200
+[[redirects]]
+  from = "/resources/thesis-submission-checklist"
+  to = "/resources/thesis-submission-checklist/index.html"
+  status = 200
+[[redirects]]
+  from = "/resources/when-is-a-thesis-ready-for-proofreading"
+  to = "/resources/when-is-a-thesis-ready-for-proofreading/index.html"
+  status = 200
+[[redirects]]
+  from = "/resources/proofreading-cost-uk"
+  to = "/resources/proofreading-cost-uk/index.html"
+  status = 200
+[[redirects]]
+  from = "/resources/dissertation-proofreading-rules"
+  to = "/resources/dissertation-proofreading-rules/index.html"
+  status = 200
+[[redirects]]
+  from = "/resources/proofreading-or-copyediting"
+  to = "/resources/proofreading-or-copyediting/index.html"
+  status = 200
+[[redirects]]
+  from = "/resources/british-or-american-english"
+  to = "/resources/british-or-american-english/index.html"
+  status = 200
+[[redirects]]
+  from = "/resources/review-track-changes-word"
+  to = "/resources/review-track-changes-word/index.html"
   status = 200
 
 # Unknown direct visits get a real HTTP 404, not a Home page with status 200.

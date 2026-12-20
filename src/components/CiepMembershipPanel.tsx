@@ -1,13 +1,15 @@
-import { Box, Link, Paper, Stack, Typography } from "@mui/material";
-import ciepLogo from "../assets/ciep-logo.svg";
+import { Box, Link, Stack, Typography } from "@mui/material";
+import ciepLogo from "../assets/ciep-entry-level.png";
+
 export const CiepMembershipPanel = (): JSX.Element => (
-  <Paper variant="outlined" sx={{ p: 3, borderRadius: 2 }}>
-    <Stack direction={{ xs: "column", sm: "row" }} alignItems={{ xs: "flex-start", sm: "center" }} gap={3}>
-      <Box component="img" src={ciepLogo} alt="Chartered Institute of Editing and Proofreading" loading="lazy" sx={{ width: 128, height: 80, objectFit: "contain", bgcolor: "#fffdf9", p: 1, borderRadius: 1 }} />
-      <Box>
-        <Typography variant="h3" component="h2" gutterBottom>My professional development</Typography>
-        <Typography color="text.secondary">I’m a member of the <Link href="https://www.ciep.uk/">Chartered Institute of Editing and Proofreading</Link> (CIEP). My training includes its Proofreading Theses and Dissertations course.</Typography>
-      </Box>
-    </Stack>
-  </Paper>
+  <Stack direction={{ xs: "column", sm: "row" }} alignItems={{ xs: "flex-start", sm: "center" }}
+    gap={2} sx={{ borderTop: "1px solid", borderColor: "divider", pt: 3 }}>
+    <Typography color="text.secondary">
+      I’m an Entry-Level Member of the <Link href="https://www.ciep.uk/">Chartered Institute of Editing and Proofreading</Link> (CIEP).
+    </Typography>
+    {/* The square badge has transparent space above and below the artwork. */}
+    <Box sx={{ width: 192, height: 104, overflow: "hidden", flexShrink: 0, bgcolor: "#fff" }}>
+      <Box component="img" src={ciepLogo} alt="" width={192} height={192} sx={{ display: "block", mt: "-44px" }} />
+    </Box>
+  </Stack>
 );
